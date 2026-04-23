@@ -1,286 +1,280 @@
-# 📚 Chat with PDF using Gemini
+# 📚 BookChat — AI Literature Assistant
 
-A powerful PDF chatbot application that allows you to upload PDF documents and ask questions about their content using Google's Gemini AI model and advanced natural language processing.
+> Chat with classic novels and your own PDFs using Gemini AI + RAG
 
-## 🌟 Features
+![Python](https://img.shields.io/badge/Python-3.10+-blue?style=flat-square&logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.x-FF4B4B?style=flat-square&logo=streamlit)
+![LangChain](https://img.shields.io/badge/LangChain-0.x-1C3C3C?style=flat-square)
+![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-4285F4?style=flat-square&logo=google)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-- **PDF Upload**: Support for multiple PDF file uploads
-- **Intelligent Text Extraction**: Extracts and processes text from PDF documents
-- **Semantic Search**: Uses vector embeddings for finding relevant information
-- **AI-Powered Responses**: Leverages Google Gemini AI for accurate answers
-- **Interactive UI**: Clean and user-friendly Streamlit interface
-- **Context-Aware**: Maintains context from uploaded documents for better responses
+---
 
-## 🛠️ Tech Stack
+## ✨ Features
 
-### Core Technologies
-- **Python 3.8+**: Programming language
-- **Streamlit**: Web application framework for the UI
-- **Google Gemini AI**: Large language model for generating responses
+- **📖 Classic Literature Library** — 20+ curated public domain books (Jane Austen, Sherlock Holmes, Dracula, Jules Verne, and more)
+- **🔍 Gutenberg Search** — Search and instantly load any of 70,000+ free books from [Project Gutenberg](https://www.gutenberg.org)
+- **📄 PDF Upload** — Upload your own PDF documents and chat with them
+- **💬 Split-Screen Reader** — Chat on the left, view book info on the right — just like AskYourPDF
+- **🤖 Gemini 2.5 Flash AI** — Powered by Google's latest model for accurate, context-aware answers
+- **🧠 RAG Pipeline** — Retrieval-Augmented Generation with FAISS vector search + HuggingFace embeddings
+- **💡 Suggested Questions** — Auto-generated questions for every book to get you started
+- **🎨 Beautiful UI** — Clean editorial light theme with Gutenberg-style book covers
 
-### AI/ML Libraries
-- **LangChain**: Framework for developing LLM-powered applications
-  - `langchain-text-splitters`: Text chunking and splitting
-  - `langchain-google-genai`: Google Generative AI integration
-  - `langchain-community`: Community-contributed integrations
-  - `langchain-core`: Core LangChain functionality
-  - `langchain-huggingface`: HuggingFace model integrations
+---
 
-### Vector Database & Embeddings
-- **FAISS** (Facebook AI Similarity Search): Vector store for efficient similarity search
-- **HuggingFace Embeddings**: Text embedding model (`all-MiniLM-L6-v2`)
+## 🖥️ Screenshots
 
-### PDF Processing
-- **PyPDF2**: PDF reading and text extraction
+| Books Library | Split-Screen Reader |
+|---|---|
+| AskYourPDF-style 2-column grid with cover art | Chat left · Book info right |
 
-### Environment Management
-- **python-dotenv**: Environment variable management
-
-## 📋 Dependencies
-
-### Required Python Packages
-
-```txt
-streamlit==1.29.0
-PyPDF2==3.0.1
-langchain==0.1.0
-langchain-text-splitters==0.0.1
-langchain-google-genai==0.0.5
-langchain-community==0.0.13
-langchain-core==0.1.10
-langchain-huggingface==0.0.1
-faiss-cpu==1.7.4
-sentence-transformers==2.2.2
-python-dotenv==1.0.0
-google-generativeai==0.3.2
-```
-
-## 🚀 Installation & Setup
-
-### Prerequisites
-- Python 3.8 or higher
-- Google API Key (for Gemini AI)
-
-### Step 1: Clone the Repository
-```bash
-git clone <your-repository-url>
-cd pdf_chatbot
-```
-
-### Step 2: Create Virtual Environment
-```bash
-# Windows
-python -m venv myenv
-myenv\Scripts\activate
-
-# Linux/Mac
-python3 -m venv myenv
-source myenv/bin/activate
-```
-
-### Step 3: Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4: Set Up Environment Variables
-Create a `.env` file in the project root directory:
-
-```env
-GOOGLE_API_KEY=your_google_api_key_here
-```
-
-**To get your Google API Key:**
-1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Create a new API key
-3. Copy and paste it into your `.env` file
-
-### Step 5: Run the Application
-```bash
-streamlit run app.py
-```
-
-The application will open in your default browser at `http://localhost:8501`
-
-## 📖 Usage Guide
-
-### 1. Upload PDFs
-- Click on "Browse files" in the sidebar
-- Select one or more PDF files
-- Click "Submit & Process"
-- Wait for the processing to complete
-
-### 2. Ask Questions
-- Type your question in the text input field
-- Press Enter
-- The AI will analyze the PDFs and provide an answer based on the content
-
-### 3. Example Questions
-- "What is the main topic of this document?"
-- "Summarize the key points from chapter 3"
-- "What are the conclusions mentioned in the report?"
-- "Explain the methodology used in this research"
+---
 
 ## 🏗️ Project Structure
 
 ```
-pdf_chatbot/
-│
-├── app.py                  # Main application file
-├── requirements.txt        # Python dependencies
-├── .env                    # Environment variables (create this)
-├── .gitignore             # Git ignore file
-├── README.md              # Project documentation
-│
-├── myenv/                 # Virtual environment (created during setup)
-│
-└── faiss_index/           # Vector store (created when processing PDFs)
-    ├── index.faiss
-    └── index.pkl
+📁 code/
+├── app.py                  # Main Streamlit app + page router
+├── ui.py                   # All UI components (library, reader, search, sidebar)
+├── books.py                # Curated book list with metadata
+├── book_loader.py          # Download + clean Gutenberg books
+├── gutenberg_search.py     # Gutendex API search integration
+├── htmlTemplates.py        # Welcome card + message templates
+├── styles.css              # Full bright-mode design system
+└── .env                    # API keys (not committed)
 ```
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | Streamlit |
+| **AI Model** | Google Gemini 2.5 Flash (`gemini-2.5-flash`) |
+| **LLM Framework** | LangChain |
+| **Vector Store** | FAISS (local) |
+| **Embeddings** | HuggingFace `all-MiniLM-L6-v2` |
+| **PDF Parsing** | PyPDF2 |
+| **Book Source** | Project Gutenberg via Gutendex API |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/bookchat.git
+cd bookchat/code
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Set up your API key
+
+Create a `.env` file in the `code/` directory:
+
+```env
+GOOGLE_API_KEY=your_google_gemini_api_key_here
+```
+
+Get your free Gemini API key at [Google AI Studio](https://aistudio.google.com/app/apikey).
+
+### 5. Run the app
+
+```bash
+streamlit run app.py
+```
+
+Open your browser at `http://localhost:8501`
+
+---
+
+## 📦 Requirements
+
+Create a `requirements.txt` with:
+
+```txt
+streamlit
+langchain
+langchain-google-genai
+langchain-community
+langchain-huggingface
+langchain-classic
+faiss-cpu
+PyPDF2
+sentence-transformers
+python-dotenv
+requests
+```
+
+---
+
+## 📖 How It Works
+
+```
+User selects a book / uploads PDF
+        │
+        ▼
+Book text downloaded from Gutenberg
+        │
+        ▼
+Text split into 5000-char chunks (500 overlap)
+        │
+        ▼
+Chunks embedded with all-MiniLM-L6-v2
+        │
+        ▼
+Embeddings stored in FAISS vector index
+        │
+        ▼
+User asks a question
+        │
+        ▼
+Top-4 relevant chunks retrieved (similarity search)
+        │
+        ▼
+Chunks + question sent to Gemini 2.5 Flash
+        │
+        ▼
+Answer returned in the chat panel
+```
+
+---
+
+## 📚 Included Books
+
+The library includes 20 handpicked classics across 9 genres:
+
+| Genre | Books |
+|---|---|
+| **Romance** | Pride and Prejudice, Sense and Sensibility, Emma |
+| **Mystery** | The Adventures of Sherlock Holmes, The Hound of the Baskervilles |
+| **Horror** | Frankenstein, Dracula, Dr Jekyll and Mr Hyde |
+| **Adventure** | Treasure Island, The Count of Monte Cristo, Around the World in 80 Days |
+| **Sci-Fi** | The Time Machine, The War of the Worlds |
+| **Drama** | Great Expectations, A Tale of Two Cities, Huckleberry Finn |
+| **Philosophical** | The Picture of Dorian Gray |
+| **Satire** | Candide |
+| **Mythology** | Metamorphoses |
+
+Plus search access to **70,000+ more** via Project Gutenberg.
+
+---
+
+## 🗂️ Pages & Navigation
+
+| Page | Description |
+|---|---|
+| **📖 Books Library** | Browse curated classics with Gutenberg-style cover art. Filter by genre or author. Search within the library. |
+| **🔍 Search Gutenberg** | Live search against the full Gutenberg catalogue. Load any result with one click. |
+| **📄 Upload PDF** | Upload your own PDF documents. Supports multiple files. |
+| **💬 Reader** | Split-screen: chat with the AI on the left, book info panel on the right. |
+
+---
 
 ## 🔧 Configuration
 
-### Chunk Size & Overlap
-Modify in `get_text_chunks()` function:
-```python
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=5000,      # Adjust based on your needs
-    chunk_overlap=500     # Overlap between chunks
-)
-```
+### Changing the AI model
 
-### Embedding Model
-Change in `get_vector_store()` and `user_input()`:
-```python
-embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-# Other options: "sentence-transformers/all-mpnet-base-v2"
-```
+In `app.py`, find `get_chain()` and update the model name:
 
-### Gemini Model
-Modify in `get_conversational_chain()`:
 ```python
 model = ChatGoogleGenerativeAI(
-    model="gemini-2.0-flash-exp",  # or "gemini-pro"
-    temperature=0.3                 # 0.0 to 1.0
+    model="gemini-2.5-flash",   # change this
+    temperature=0.3             # 0 = deterministic, 1 = creative
 )
 ```
 
-## ⚠️ Common Issues & Solutions
+### Changing chunk size
 
-### Issue 1: Module Import Error
-**Error:** `ModuleNotFoundError: No module named 'langchain.chains'`
+In `app.py`, find `get_text_chunks()`:
 
-**Solution:** 
-```bash
-pip uninstall langchain langchain-core langchain-community
-pip install langchain==0.1.0 langchain-core langchain-community
-```
-
-### Issue 2: FAISS Installation Error
-**Error:** FAISS installation fails
-
-**Solution:**
-```bash
-# For CPU version
-pip install faiss-cpu
-
-# For GPU version (requires CUDA)
-pip install faiss-gpu
-```
-
-### Issue 3: Google API Key Error
-**Error:** `GOOGLE_API_KEY not found`
-
-**Solution:**
-- Ensure `.env` file exists in project root
-- Check API key is correctly formatted
-- Verify no extra spaces in `.env` file
-
-### Issue 4: PDF Text Extraction Issues
-**Problem:** No text extracted from PDF
-
-**Solution:**
-- Ensure PDF contains selectable text (not scanned images)
-- For scanned PDFs, consider using OCR tools like `pytesseract`
-
-## 🔒 Security Best Practices
-
-1. **Never commit `.env` file** to version control
-2. **Add `.env` to `.gitignore`**:
-   ```
-   .env
-   myenv/
-   faiss_index/
-   __pycache__/
-   *.pyc
-   ```
-3. **Rotate API keys** regularly
-4. **Use environment variables** for sensitive data
-
-## 📊 Performance Optimization
-
-### For Large PDFs
-- Reduce `chunk_size` to 3000-4000
-- Increase `chunk_overlap` to 600-800
-- Process PDFs in batches
-
-### For Faster Responses
-- Use `gemini-2.0-flash-exp` (faster, less accurate)
-- Reduce similarity search results (`k=2` instead of `k=4`)
-
-### Memory Optimization
 ```python
-# In similarity_search
-docs = new_db.similarity_search(user_question, k=3)  # Reduce k value
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=5000,    # characters per chunk
+    chunk_overlap=500   # overlap between chunks
+)
 ```
+
+Larger chunks = more context per answer but slower. Smaller = faster but may miss context.
+
+### Adding more books
+
+In `books.py`, add entries to the `books` list:
+
+```python
+{
+    "title": "Moby Dick",
+    "author": "Herman Melville",
+    "year": "1851",
+    "genre": "Adventure",
+    "emoji": "🐋",
+    "description": "The obsessive quest of Captain Ahab to hunt the white whale.",
+    "url": "https://www.gutenberg.org/files/2701/2701-0.txt"
+}
+```
+
+---
+
+## ⚠️ Known Limitations
+
+- **FAISS is local and single-book** — only one book is indexed at a time. Switching books re-indexes automatically.
+- **Gutenberg plain text only** — the app downloads `.txt` files. Books without a plain text version won't load from search.
+- **Long books take time** — a full novel (e.g. War and Peace) may take 30–60 seconds to download and index on first load. Subsequent loads are cached.
+- **Answers are context-bound** — the AI only answers from the loaded book text. It will not use outside knowledge.
+
+---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please follow these steps:
+Pull requests are welcome! For major changes, please open an issue first.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
+1. Fork the repo
+2. Create a feature branch (`git checkout -b feature/my-feature`)
+3. Commit your changes (`git commit -m 'Add my feature'`)
+4. Push to the branch (`git push origin feature/my-feature`)
 5. Open a Pull Request
 
-## 📝 License
+---
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+## 📄 License
 
-## 🙏 Acknowledgments
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
-- **Google Gemini AI** for the powerful language model
-- **LangChain** for the excellent framework
-- **Streamlit** for the intuitive UI framework
-- **HuggingFace** for embedding models
-- **Facebook AI** for FAISS vector search
-
-## 📧 Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Check existing issues for solutions
-- Review the documentation
-
-## 🔮 Future Enhancements
-
-- [ ] Support for more document formats (DOCX, TXT, etc.)
-- [ ] Conversation history/memory
-- [ ] Export chat transcripts
-- [ ] Multi-language support
-- [ ] OCR for scanned PDFs
-- [ ] Cloud deployment options
-- [ ] User authentication
-- [ ] Document summarization feature
-
-## 📈 Version History
-
-- **v1.0.0** (2024-01-30)
-  - Initial release
-  - PDF upload and processing
-  - Question-answering with Gemini AI
-  - Vector-based similarity search
+All books are sourced from [Project Gutenberg](https://www.gutenberg.org) and are in the public domain.
 
 ---
+
+## 🙏 Acknowledgements
+
+- [Project Gutenberg](https://www.gutenberg.org) — 70,000+ free public domain books
+- [Gutendex API](https://gutendex.com) — Free Gutenberg search API
+- [Google Gemini](https://deepmind.google/technologies/gemini/) — AI model
+- [LangChain](https://langchain.com) — LLM framework
+- [Streamlit](https://streamlit.io) — Web app framework
+- [FAISS](https://faiss.ai) — Vector similarity search
+
+---
+
+<div align="center">
+  Built with ❤️ using Streamlit + LangChain + Google Gemini
+</div>

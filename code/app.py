@@ -2,6 +2,7 @@ import streamlit as st
 from PyPDF2 import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 import os
+from pathlib import Path
 
 from book_loader import download_book
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -16,7 +17,35 @@ from dotenv import load_dotenv
 from ui import load_css, sidebar_ui, library_page, search_page, reader_page
 from htmlTemplates import welcome_card
 
-load_dotenv()
+APP_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = APP_DIR.parent
+
+load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(APP_DIR / ".env")
+
+
+MISSING_GOOGLE_API_KEY_MESSAGE = (
+    "Gemini API key is not configured. Add GOOGLE_API_KEY or GEMINI_API_KEY "
+    "to your Streamlit Cloud app secrets, then reboot the app."
+)
+
+
+def get_google_api_key() -> str | None:
+    """Return the Gemini API key from env files, environment, or Streamlit secrets."""
+    for key_name in ("GOOGLE_API_KEY", "GEMINI_API_KEY"):
+        value = os.getenv(key_name)
+        if value:
+            return value
+
+    for key_name in ("GOOGLE_API_KEY", "GEMINI_API_KEY"):
+        try:
+            value = st.secrets.get(key_name)
+        except Exception:
+            value = None
+        if value:
+            return str(value)
+
+    return None
 
 
 
@@ -103,7 +132,7 @@ def load_book_from_web(url: str) -> int:
 # AI CHAIN
 # =========================
 
-def get_chain():
+def get_chain(api_key: str | None = None):
     prompt_template = """
 You are an expert literary assistant helping readers understand and explore books.
 Answer questions using ONLY the provided context from the book.
@@ -121,9 +150,14 @@ Question:
 
 Answer:
 """
+    api_key = api_key or get_google_api_key()
+    if not api_key:
+        raise RuntimeError(MISSING_GOOGLE_API_KEY_MESSAGE)
+
     model = ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash",
-        temperature=0.3
+        model="gemini-2.5-flash",
+        temperature=0.3,
+        google_api_key=api_key,
     )
     prompt = PromptTemplate(
         template=prompt_template,
@@ -143,6 +177,12 @@ def ask_question(question: str) -> str:
     if not os.path.exists("faiss_index"):
         return "No book is loaded yet. Please load a book from the library or upload a PDF."
 
+    api_key = get_google_api_key()
+    if not api_key:
+        st.session_state.chat_history.append(("User", question))
+        st.session_state.chat_history.append(("Bot", MISSING_GOOGLE_API_KEY_MESSAGE))
+        return MISSING_GOOGLE_API_KEY_MESSAGE
+
     embeddings = load_embeddings()
     db = FAISS.load_local(
         "faiss_index",
@@ -151,7 +191,7 @@ def ask_question(question: str) -> str:
     )
 
     docs   = db.similarity_search(question, k=4)
-    chain  = get_chain()
+    chain  = get_chain(api_key)
 
     # invoke returns a str directly — NOT a dict
     answer = chain.invoke({"context": docs, "input": question})

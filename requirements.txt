@@ -4,8 +4,11 @@ langchain
 langchain-google-genai
 langchain-community
 langchain-core
+langchain-classic
+langchain-huggingface
 langchain-text-splitters
 faiss-cpu
+sentence-transformers
 python-dotenv
 flask
 uvicorn
@@ -15,10 +18,3 @@ requests
 reportlab 
 pdf2image
 Pillow
-langchain-huggingface
-sentence-transformers
-langchain-community
-langchain-core
-langchain
-faiss-cpu
-python-dotenv
