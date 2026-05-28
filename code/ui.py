@@ -5,7 +5,6 @@ import os
 from books import books, genres
 from gutenberg_search import search_gutenberg
 
-# ── Cover colour palette (cycles through books) ─────────────────────────────
 COVER_COLORS = [
     "linear-gradient(135deg,#2d6a4f,#40916c)",
     "linear-gradient(135deg,#7b2d8b,#a855c8)",
@@ -28,18 +27,12 @@ def _book_idx(book: dict) -> int:
         if b.get("title") == title:
             return i
     return 0
-
-
-# ─── CSS LOADER ──────────────────────────────────────────────────────────────
-
+    
 def load_css():
     css_path = os.path.join(os.path.dirname(__file__), "styles.css")
     if os.path.exists(css_path):
         with open(css_path) as f:
             st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
-
-
-# ─── SIDEBAR ─────────────────────────────────────────────────────────────────
 
 def sidebar_ui(get_pdf_text, get_text_chunks, get_vector_store):
     with st.sidebar:
@@ -158,9 +151,6 @@ def sidebar_ui(get_pdf_text, get_text_chunks, get_vector_store):
                 Books from <b style="color:#c8622a;">Project Gutenberg</b>
             </div>
         </div>""", unsafe_allow_html=True)
-
-
-# ─── LIBRARY PAGE ─────────────────────────────────────────────────────────────
 
 def library_page(load_book_function):
     # ── Top search + filter bar ──
