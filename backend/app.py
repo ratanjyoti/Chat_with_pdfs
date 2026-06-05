@@ -111,6 +111,7 @@ def get_vector_store(chunks):
     embeddings = load_embeddings()
     db = FAISS.from_texts(chunks, embedding=embeddings)
     db.save_local("faiss_index")
+    return db
 
 
 # =========================

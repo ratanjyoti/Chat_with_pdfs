@@ -3,6 +3,11 @@
 import requests
 import re
 import os
+import logging
+
+# Configure basic logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 def download_book(url: str) -> str:
 
@@ -45,8 +50,9 @@ def download_book(url: str) -> str:
                         url = u
                         break
 
-                except:
-                    pass
+                except requests.RequestException:
+                    # URL attempt failed, try next one
+                    continue
 
     response = requests.get(
         url,
@@ -84,7 +90,7 @@ def download_book(url: str) -> str:
         with open(book_path, "w", encoding="utf-8") as f:
             f.write(text)
     except Exception as e:
-        print(f"Warning: Could not save book file: {e}")
+        logger.warning(f"Could not save book file: {e}")
     
     return text
 
@@ -107,7 +113,7 @@ def get_book_text(book_id: str, max_chars: int = None) -> str:
                         return text[:max_chars]
                     return text
     except Exception as e:
-        print(f"Error reading book: {e}")
+        logger.error(f"Error reading book: {e}")
     
     return None
 

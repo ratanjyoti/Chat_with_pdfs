@@ -1,9 +1,21 @@
 # Exclude the FAISS vector database (can be large and contains your PDF data)
 faiss_index/
+backend/faiss_index/
 
+# Environment variables - NEVER commit this
 .env
+.env.local
+.env.*.local
+
+# Backend uploads
+backend/uploads/
+uploads/
 
 pdf_files/
+
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
 
 # --- Python ---
 __pycache__/

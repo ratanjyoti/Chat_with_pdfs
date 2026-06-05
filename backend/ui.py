@@ -3,7 +3,7 @@
 import streamlit as st
 import os
 from books import books, genres
-from gutenberg_search import search_gutenberg
+from backend.gutenberg_search import search_gutenberg
 
 # ── Cover colour palette (cycles through books) ─────────────────────────────
 COVER_COLORS = [
@@ -585,7 +585,7 @@ def _render_book_viewer(book: dict, bg: str, title: str, author: str, emoji: str
     # ── Load book text from disk ─────────────────────────────────────────────
     book_text = None
     try:
-        from book_loader import get_book_text_by_url, get_book_text
+        from backend.book_loader import get_book_text_by_url, get_book_text
         if url:
             book_text = get_book_text_by_url(url, max_chars=None)
         if not book_text and url:
@@ -675,7 +675,7 @@ def _render_book_viewer(book: dict, bg: str, title: str, author: str, emoji: str
         # ── Render all pages for current batch ───────────────────────────────
         with st.spinner("📄 Rendering pages…"):
             try:
-                from book_renderer import get_book_page_images
+                from backend.book_renderer import get_book_page_images
                 images, total_batches = get_book_page_images(
                     book_text, title, author,
                     batch_index=batch_idx,
